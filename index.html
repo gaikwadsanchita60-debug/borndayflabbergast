@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Favourite Person ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <section class="screen active" id="screen1">
+    <div class="bow">🎀</div>
+
+    <p class="small-text">
+        A LITTLE SURPRISE FOR YOU ♡
+    </p>
+
+    <h1>Hey, Sunshine! ☀️</h1>
+
+    <p class="subtitle">
+        Someone very special has a birthday today...
+    </p>
+
+    <p class="question">
+        And I have a little surprise waiting for you. ♡
+    </p>
+
+    <h3>Ready to see it?</h3>
+
+    <div class="buttons">
+        <button class="yes-btn" onclick="nextScreen(2)">
+            YES! ♡
+        </button>
+
+        <button class="no-btn" id="noBtn" onclick="moveNo()">
+            NO 🙈
+        </button>
+    </div>
+
+    <p class="tiny">Choose wisely hehe.</p>
+</section>
+        <section class="screen" id="screen2">
+    <div class="bow">🎀</div>
+
+    <p class="small-text">WAIT... ♡</p>
+
+    <h1>Hehe, I knew you'd say yes!</h1>
+
+    <p class="subtitle">
+        Well, I couldn't let your special day pass
+        without doing something a little special.
+    </p>
+
+    <p class="question">
+        So, take a little moment and keep going...
+        There's something I want you to read. ♡
+    </p>
+
+    <button class="yes-btn" onclick="nextScreen(3)">
+        I'm ready ♡
+    </button>
+</section>
+
+        <div class="screen" id="screen3">
+    <div class="card">
+        <p class="small-heading">A little something from my heart ♡</p>
+
+        <h1>Some things are better said...</h1>
+
+        <div class="letter">
+            <p>I don't think you realise how special you are to me.</p>
+
+            <p>It's funny how life works sometimes. Someone who was once just a childhood crush, someone I used to silently like back in school, somehow became such an important part of my life.</p>
+
+            <p>There was a time when I never really imagined that we'd end up here. We went our separate ways, life happened, and then one random day, you texted me. Just a simple "Hi", and look at where we are today.</p>
+
+            <p>I don't know if I've ever told you this properly, but there were times when I genuinely wished and prayed for you to be a part of my life. And today, when I look at us, it feels a little unreal in the sweetest way.</p>
+
+            <p>I know I'm not the best at expressing my feelings. Sometimes I have so much to say, but when it comes to you, I just don't find the right words. It's never because I feel any less. If anything, sometimes I feel so much that I don't know how to put it into words.</p>
+
+            <p>But I hope you know that your presence means more to me than I usually show. I'm grateful for you, for your efforts, for the way you express your love, and simply for being you.</p>
+
+            <p>And if there's one thing I want you to know today, it's that I'm really, really glad that life brought you back to me.</p>
+
+            <p>Happy Birthday. I'm so lucky to have you in my life. ❤️</p>
+        </div>
+
+        <button onclick="nextScreen(4)">Continue ♡</button>
+    </div>
+</div>
+
+        <div class="screen" id="screen4">
+    <div class="card">
+        <p class="small-heading">And one more thing... ♡</p>
+
+        <h1>Happiest Birthdayyy! ❤️</h1>
+
+        <div class="birthday-message">
+            <p>Happiest birthdayyy! ❤️ I really hope you have the best day and get everything that makes you happy.</p>
+
+            <p>I know I don't always express things or put in as many efforts as you do, but I hope you know that I notice and appreciate all the little things you do.</p>
+
+            <p>I'm really lucky to have you, and I hope this year is as lovely to you as you deserve it to be. Keep smiling and being your usual self.</p>
+
+            <p>I love you, and I hope you have the happiest birthday everrr! ♡</p>
+        </div>
+
+        <button onclick="nextScreen(5)">One last thing... ♡</button>
+    </div>
+</div>
+
+        <div class="screen" id="screen5">
+    <div class="card final-card">
+        <p class="small-heading">That's all, my favourite person ♡</p>
+
+        <h1>Happy Birthday, Sunshine! ☀️</h1>
+
+        <p class="final-message">
+            I hope this little surprise made you smile.
+            You deserve all the happiness in the world,
+            today and always.
+        </p>
+
+        <p class="final-love">Forever cheering for you. ♡</p>
+
+        <div class="hearts">♡ ♥ ♡</div>
+    </div>
+</div>
+
+    </main>
+
+    <script>
+        function nextScreen(number) {
+            document.querySelectorAll(".screen").forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById("screen" + number)
+                .classList.add("active");
+        }
+
+        function nextScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+
+    const messages = [
+        "Nope! 😂",
+        "Try again 🙈",
+        "Wrong choice! ♡",
+        "Hehe, say YES! 🎀",
+        "Not happening! 😂"
+    ];
+
+    noBtn.innerText =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    noBtn.style.position = "relative";
+    noBtn.style.transform =
+        `translate(${Math.random() * 100 - 50}px, ${Math.random() * 60 - 30}px)`;
+}
+    </script>
+
+</body>
+</html>
